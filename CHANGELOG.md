@@ -4,6 +4,21 @@ All notable changes to this project are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses date-based versions while it does not publish package releases.
 
+## [Unreleased]
+
+### Added
+
+- Added Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense to production builds. Each can be switched on or off in `site.config.json`, which also sets the AdSense client ID.
+
+### Changed
+
+- Updated `PRIVACY.md` to describe the Google Analytics and AdSense scripts on the deployed site.
+
+### Fixed
+
+- Corrected the documented Node.js version to 22, matching `.nvmrc`.
+- Removed a stale roadmap item for GitHub Pages deployment automation, which already exists.
+
 ## [2026.7.10] - 2026-07-10
 
 ### Added
