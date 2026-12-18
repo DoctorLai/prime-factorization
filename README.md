@@ -38,7 +38,7 @@ A small React web app that computes the prime factorization of a positive intege
 
 ## Requirements
 
-- Node.js 20, matching [.nvmrc](.nvmrc).
+- Node.js 22, matching [.nvmrc](.nvmrc).
 - npm 10 or newer.
 
 ## Quick Start
@@ -74,12 +74,24 @@ Open [http://localhost:5173/prime-factorization/](http://localhost:5173/prime-fa
 
 Coverage is enforced by `npm run coverage` with 80% minimum thresholds for lines, statements, functions, and branches. Pull requests receive a GitHub bot coverage comment through `davelosert/vitest-coverage-report-action`, using Vitest's `coverage/coverage-summary.json` and `coverage/coverage-final.json` output.
 
+## Analytics and Ads
+
+Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+
+| Key                      | Purpose                                                                                        |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `googleAnalyticsEnabled` | Load the shared Google Analytics script.                                                       |
+| `adsenseEnabled`         | Load Google AdSense.                                                                           |
+| `adsenseClient`          | AdSense client ID (`ca-pub-` followed by 16 digits); required when `adsenseEnabled` is `true`. |
+
+Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment, which runs after CI passes on `main`. See [PRIVACY.md](PRIVACY.md) for what these services may collect.
+
 ## Project Structure
 
 ```text
 src/                  React app and factorization functions
 tests/                Vitest and Testing Library tests
-.github/workflows/   CI and badge refresh automation
+.github/workflows/    CI, GitHub Pages deployment, and badge refresh automation
 badges/               Shields endpoint JSON published to the badges branch
 scripts/              Maintenance scripts
 ```

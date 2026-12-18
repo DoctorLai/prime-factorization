@@ -4,7 +4,7 @@ Thanks for considering a contribution to Prime Factorization.
 
 ## Development Setup
 
-1. Use Node.js 20, or run `nvm use` from the repository root.
+1. Use Node.js 22, or run `nvm use` from the repository root.
 2. Install dependencies with `npm ci`.
 3. Start the app with `npm run dev`.
 4. Run `npm run check` before opening a pull request.
