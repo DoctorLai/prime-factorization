@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Updated `PRIVACY.md` to describe the Google Analytics and AdSense scripts on the deployed site.
 - Rewrote the page description and keywords to describe the calculator instead of its framework.
+- Replaced the broken DeepWiki badge in the README with a text link.
 
 ### Fixed
 
