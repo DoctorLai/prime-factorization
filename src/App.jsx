@@ -1,4 +1,3 @@
-import "./App.css";
 import { useState, useEffect } from "react";
 import {
   generatePrimes,
@@ -21,13 +20,14 @@ function getFactorizationResult(value) {
 }
 
 export default function App() {
+  // localStorage does not exist when vite.config.js prerenders the page.
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem("darkMode");
+    const saved = globalThis.localStorage?.getItem("darkMode");
     return saved === "true";
   });
 
   const [number, setNumber] = useState(() => {
-    return localStorage.getItem(NUMBER_STORAGE_KEY) ?? "24";
+    return globalThis.localStorage?.getItem(NUMBER_STORAGE_KEY) ?? "24";
   });
   const [result, setResult] = useState(() => getFactorizationResult(number));
   const primes = generatePrimes(2000);

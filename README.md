@@ -86,6 +86,10 @@ Production builds add two Google scripts to the `<head>` of `index.html`: the [s
 
 Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment, which runs after CI passes on `main`. See [PRIVACY.md](PRIVACY.md) for what these services may collect.
 
+## Search Engine Metadata
+
+The page title, description, keywords, and canonical URL are set in [index.html](index.html). `npm run build` also renders the app into `dist/index.html`, so its text is in the page source for crawlers that do not run JavaScript. `npm run dev` skips this step.
+
 ## Project Structure
 
 ```text
