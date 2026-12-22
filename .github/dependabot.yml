@@ -10,6 +10,10 @@ updates:
     groups:
       npm-development-dependencies:
         dependency-type: development
+    ignore:
+      # npm ci fails with ESLint 10 until eslint-plugin-react supports it.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

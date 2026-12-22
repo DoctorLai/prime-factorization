@@ -1,4 +1,3 @@
-import "./App.css";
 import { useState, useEffect } from "react";
 import {
   generatePrimes,
@@ -16,18 +15,22 @@ function getFactorizationResult(value) {
   }
 
   const factors = primeFactorization(value);
-  const category = isPrime(value) ? "prime" : "composite";
-  return `${value} => ${factors}<br/><br/>(${value} is a ${category} number)`;
+  let category = isPrime(value) ? "a prime number" : "a composite number";
+  if (BigInt(value) === 1n) {
+    category = "neither prime nor composite";
+  }
+  return `${value} => ${factors}<br/><br/>(${value} is ${category})`;
 }
 
 export default function App() {
+  // localStorage does not exist when vite.config.js prerenders the page.
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem("darkMode");
+    const saved = globalThis.localStorage?.getItem("darkMode");
     return saved === "true";
   });
 
   const [number, setNumber] = useState(() => {
-    return localStorage.getItem(NUMBER_STORAGE_KEY) ?? "24";
+    return globalThis.localStorage?.getItem(NUMBER_STORAGE_KEY) ?? "24";
   });
   const [result, setResult] = useState(() => getFactorizationResult(number));
   const primes = generatePrimes(2000);
@@ -39,8 +42,9 @@ export default function App() {
   const handleChange = (e) => {
     const value = e.target.value;
     setNumber(value);
-    localStorage.setItem(NUMBER_STORAGE_KEY, value);
     setResult(getFactorizationResult(value));
+    // Save last, so a number too large to factor does not freeze every reload.
+    localStorage.setItem(NUMBER_STORAGE_KEY, value);
   };
 
   return (

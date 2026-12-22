@@ -16,7 +16,6 @@
 [![GitHub Open Issues](https://img.shields.io/github/issues/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization/issues)
 [![GitHub Forks](https://img.shields.io/github/forks/doctorlai/prime-factorization?style=social)](https://github.com/doctorlai/prime-factorization/forks)
 [![Node.js Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fprime-factorization%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=node.js&color=339933)](package.json)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/doctorlai/prime-factorization)
 
 A small React web app that computes the prime factorization of a positive integer and displays all primes up to 2000 for quick reference. The app runs entirely in the browser, supports a persisted dark mode preference, and is tested with Vitest.
 
@@ -86,6 +85,10 @@ Production builds add two Google scripts to the `<head>` of `index.html`: the [s
 
 Set a switch to `false` to remove that script; the two are independent. The build fails if a switch is not `true` or `false`, or if AdSense is enabled without a valid client ID. Changes reach the live site on the next deployment, which runs after CI passes on `main`. See [PRIVACY.md](PRIVACY.md) for what these services may collect.
 
+## Search Engine Metadata
+
+The page title, description, keywords, and canonical URL are set in [index.html](index.html). `npm run build` also renders the app into `dist/index.html`, so its text is in the page source for crawlers that do not run JavaScript. `npm run dev` skips this step.
+
 ## Project Structure
 
 ```text
@@ -105,7 +108,7 @@ scripts/              Maintenance scripts
 - [Privacy](PRIVACY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Roadmap](ROADMAP.md)
-- [AI generated wiki](https://deepwiki.com/doctorlai/prime-factorization)
+- [Ask DeepWiki](https://deepwiki.com/doctorlai/prime-factorization) (AI-generated wiki)
 
 ## Internationalization
 
