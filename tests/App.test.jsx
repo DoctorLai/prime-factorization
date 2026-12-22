@@ -1,5 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "../src/App";
+import { primeFactorization } from "../src/functions";
+
+vi.mock("../src/functions", { spy: true });
 
 describe("App", () => {
   beforeEach(() => {
@@ -22,6 +25,25 @@ describe("App", () => {
 
     fireEvent.change(input, { target: { value: "24" } });
     expect(screen.getByText(/24 is a composite number/i)).to.exist;
+
+    fireEvent.change(input, { target: { value: "1" } });
+    expect(screen.getByText(/1 is neither prime nor composite/i)).to.exist;
+  });
+
+  it("saves a number only after factoring it", () => {
+    render(<App />);
+    let savedWhileFactoring;
+    vi.mocked(primeFactorization).mockImplementationOnce(() => {
+      savedWhileFactoring = localStorage.getItem("primeFactorizationNumber");
+      return "97";
+    });
+
+    fireEvent.change(screen.getByPlaceholderText("Enter a positive integer"), {
+      target: { value: "97" },
+    });
+
+    expect(savedWhileFactoring).toBeNull();
+    expect(localStorage.getItem("primeFactorizationNumber")).toBe("97");
   });
 
   it("restores the saved number and result from localStorage", () => {

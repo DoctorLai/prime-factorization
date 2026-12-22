@@ -15,8 +15,11 @@ function getFactorizationResult(value) {
   }
 
   const factors = primeFactorization(value);
-  const category = isPrime(value) ? "prime" : "composite";
-  return `${value} => ${factors}<br/><br/>(${value} is a ${category} number)`;
+  let category = isPrime(value) ? "a prime number" : "a composite number";
+  if (BigInt(value) === 1n) {
+    category = "neither prime nor composite";
+  }
+  return `${value} => ${factors}<br/><br/>(${value} is ${category})`;
 }
 
 export default function App() {
@@ -39,8 +42,9 @@ export default function App() {
   const handleChange = (e) => {
     const value = e.target.value;
     setNumber(value);
-    localStorage.setItem(NUMBER_STORAGE_KEY, value);
     setResult(getFactorizationResult(value));
+    // Save last, so a number too large to factor does not freeze every reload.
+    localStorage.setItem(NUMBER_STORAGE_KEY, value);
   };
 
   return (

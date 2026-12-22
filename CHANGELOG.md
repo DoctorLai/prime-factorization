@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- Corrected the message for 1, which was described as a composite number.
+- Stopped a number too large to factor from freezing the app again on the next visit.
 - Corrected the documented Node.js version to 22, matching `.nvmrc`.
 - Removed a stale roadmap item for GitHub Pages deployment automation, which already exists.
 
