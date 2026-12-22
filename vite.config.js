@@ -17,6 +17,7 @@ export default defineConfig({
     },
     {
       // Puts the app's text in the HTML source, so it can be read without JavaScript.
+      // runnerImport cannot load stylesheets, so main.jsx imports App.css.
       name: "prerender",
       apply: "build",
       async transformIndexHtml(html) {
