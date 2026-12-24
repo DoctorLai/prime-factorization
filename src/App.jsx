@@ -138,7 +138,14 @@ export default function App() {
             </a>
           </p>
           <p>
-            <a href="./docs/">Tutorial</a>
+            <a href="./docs/">Tutorial</a> |{" "}
+            <a
+              href="https://github.com/DoctorLai/prime-factorization/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy Policy
+            </a>
           </p>
           <p className="version">Version {APP_VERSION}</p>
         </div>

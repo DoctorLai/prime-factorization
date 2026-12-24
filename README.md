@@ -109,7 +109,7 @@ scripts/              Maintenance scripts
 - [Changelog](CHANGELOG.md)
 - [Security Policy](SECURITY.md)
 - [Support](SUPPORT.md)
-- [Privacy](PRIVACY.md)
+- [Privacy Policy](PRIVACY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Roadmap](ROADMAP.md)
 - [Ask DeepWiki](https://deepwiki.com/doctorlai/prime-factorization) (AI-generated wiki)
