@@ -22,6 +22,7 @@ A small React web app that computes the prime factorization of a positive intege
 ## Live Demo
 
 - [GitHub Pages: Prime Factorization Tool](https://doctorlai.github.io/prime-factorization/)
+- [Tutorial: How to Find Prime Factors](https://doctorlai.github.io/prime-factorization/docs/)
 - [Alternative Tool: Integer Factorization to Prime Factors with API](https://helloacm.com/tools/factor/)
 
 <img alt="Prime Factorization app screenshot" src="https://github.com/user-attachments/assets/153265a2-7331-4098-a527-f2b58bcbcbe9" />
@@ -75,7 +76,7 @@ Coverage is enforced by `npm run coverage` with 80% minimum thresholds for lines
 
 ## Analytics and Ads
 
-Production builds add two Google scripts to the `<head>` of `index.html`: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
+Production builds add two Google scripts to the `<head>` of every page: the [shared Google Analytics script](https://doctorlai.github.io/ga.js) for `doctorlai.github.io` and the Google AdSense loader. The deployed site and `npm run preview` include them; `npm run dev` does not. Configure them in [site.config.json](site.config.json):
 
 | Key                      | Purpose                                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------------------------- |
@@ -87,12 +88,14 @@ Set a switch to `false` to remove that script; the two are independent. The buil
 
 ## Search Engine Metadata
 
-The page title, description, keywords, and canonical URL are set in [index.html](index.html). `npm run build` also renders the app into `dist/index.html`, so its text is in the page source for crawlers that do not run JavaScript. `npm run dev` skips this step.
+Each page sets its title, description, keywords, and canonical URL in its own file: [index.html](index.html) for the app and [docs/index.html](docs/index.html) for the tutorial. Add new pages to [vite.config.js](vite.config.js) and [public/sitemap.xml](public/sitemap.xml). `npm run build` also renders the app into `dist/index.html`, so its text is in the page source for crawlers that do not run JavaScript. `npm run dev` skips this step.
 
 ## Project Structure
 
 ```text
 src/                  React app and factorization functions
+docs/                 Tutorial, published at /docs/
+public/               Sitemap, copied to the site as is
 tests/                Vitest and Testing Library tests
 .github/workflows/    CI, GitHub Pages deployment, and badge refresh automation
 badges/               Shields endpoint JSON published to the badges branch
@@ -101,6 +104,7 @@ scripts/              Maintenance scripts
 
 ## Documentation
 
+- [Tutorial](https://doctorlai.github.io/prime-factorization/docs/)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [Security Policy](SECURITY.md)
@@ -112,7 +116,7 @@ scripts/              Maintenance scripts
 
 ## Internationalization
 
-This is not a browser extension and does not currently ship translated UI strings, so `_locales` and `lang` directories are intentionally not included. The roadmap leaves room for localization if the app grows beyond its current English-only interface.
+The app and tutorial are in English only. The [roadmap](ROADMAP.md) leaves room for translations if there is demand.
 
 ## License
 

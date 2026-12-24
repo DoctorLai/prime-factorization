@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense to production builds. Each can be switched on or off in `site.config.json`, which also sets the AdSense client ID.
 - Added a canonical URL, and included the app's text in the built `index.html` for crawlers that do not run JavaScript.
+- Added a [tutorial](https://doctorlai.github.io/prime-factorization/docs/), published with the app and linked from its footer.
+- Added `sitemap.xml`.
 
 ### Changed
 

@@ -2,6 +2,7 @@
 
 ## Getting Help
 
+- For help using the calculator, read the [tutorial](https://doctorlai.github.io/prime-factorization/docs/).
 - For bugs, open a GitHub issue with reproduction steps, browser details, and the expected result.
 - For feature ideas, open a feature request and describe the use case.
 - For security concerns, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.

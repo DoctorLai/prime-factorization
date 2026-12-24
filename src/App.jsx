@@ -137,6 +137,9 @@ export default function App() {
               Integer Factorization to Prime Factors with API
             </a>
           </p>
+          <p>
+            <a href="./docs/">Tutorial</a>
+          </p>
           <p className="version">Version {APP_VERSION}</p>
         </div>
       </footer>

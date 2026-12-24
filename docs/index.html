@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prime Factorization Tutorial: How to Find Prime Factors</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn how to find the prime factors of a number with a calculator or by hand, check whether a number is prime, and work out the GCD and LCM."
+    />
+    <meta
+      name="keywords"
+      content="prime factorization tutorial, how to find prime factors, trial division, prime or composite, exponent form, GCD, LCM"
+    />
+    <link
+      rel="canonical"
+      href="https://doctorlai.github.io/prime-factorization/docs/"
+    />
+    <link rel="stylesheet" href="/src/App.css" />
+    <style>
+      main,
+      footer {
+        max-width: 45rem;
+        margin-inline: auto;
+      }
+
+      li {
+        line-height: 1.5;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 0.4rem 0.75rem;
+        border: 1px solid #888;
+        text-align: left;
+      }
+
+      .dark main a {
+        color: #ffd84d;
+      }
+    </style>
+  </head>
+  <body class="app">
+    <script>
+      // Match the theme chosen in the app.
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark");
+      }
+    </script>
+    <main>
+      <h1>Prime factorization tutorial</h1>
+      <p>
+        Every whole number above 1 is either prime or a product of primes. Prime
+        factorization means finding those primes: 24 is 2 × 2 × 2 × 3. This page
+        shows how to do it with the calculator and by hand.
+        <a href="../">Open the calculator</a>
+      </p>
+
+      <h2>Use the calculator</h2>
+      <ol>
+        <li>
+          Open the <a href="../">calculator</a> and type a positive whole
+          number. The result updates as you type.
+        </li>
+        <li>
+          Read the prime factors after the arrow. A small raised number (an
+          exponent) counts how often a factor repeats, so 2<sup>3</sup> * 3
+          means 2 × 2 × 2 × 3.
+        </li>
+        <li>Read the line below to see whether the number is prime.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr>
+            <th>You type</th>
+            <th>Prime factors</th>
+            <th>The number is</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>24</td>
+            <td>2<sup>3</sup> * 3</td>
+            <td>composite</td>
+          </tr>
+          <tr>
+            <td>97</td>
+            <td>97</td>
+            <td>prime</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>No prime factors</td>
+            <td>neither prime nor composite</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Find prime factors by hand</h2>
+      <p>
+        Divide by the smallest prime that leaves no remainder, then do the same
+        with the answer until you reach a prime. For 360:
+      </p>
+      <ol>
+        <li>360 ÷ 2 = 180</li>
+        <li>180 ÷ 2 = 90</li>
+        <li>90 ÷ 2 = 45</li>
+        <li>45 ÷ 3 = 15, because 45 is odd and 3 is the next prime</li>
+        <li>15 ÷ 3 = 5, and 5 is prime, so stop</li>
+      </ol>
+      <p>
+        You divided by 2 three times and by 3 twice, and 5 is left, so 360 =
+        2<sup>3</sup> × 3<sup>2</sup> × 5.
+      </p>
+
+      <h2>Check whether a number is prime</h2>
+      <p>
+        A prime has exactly two divisors: 1 and itself. The number 1 has only
+        one divisor, so it is not prime. To test a larger number, divide it by
+        each prime up to its square root. If every division leaves a remainder,
+        the number is prime.
+      </p>
+      <p>
+        The square root of 97 is just under 10, so test 2, 3, 5, and 7. None of
+        them divides 97, so 97 is prime. The calculator lists every prime up to
+        2000, which is enough to test any number up to 4,000,000 this way.
+      </p>
+
+      <h2>Find the GCD and LCM</h2>
+      <p>Take 24 = 2<sup>3</sup> × 3 and 36 = 2<sup>2</sup> × 3<sup>2</sup>.</p>
+      <ul>
+        <li>
+          For the greatest common divisor (GCD), multiply the primes both
+          numbers share, using the smaller exponent of each: 2<sup>2</sup> × 3 =
+          12.
+        </li>
+        <li>
+          For the least common multiple (LCM), multiply every prime that appears
+          in either number, using the larger exponent: 2<sup>3</sup> × 3<sup
+            >2</sup
+          >
+          = 72.
+        </li>
+      </ul>
+
+      <h2>Large numbers</h2>
+      <p>
+        Results are exact, however many digits you type. The time depends on the
+        factors. The 31-digit number 2<sup>100</sup> is instant because its only
+        prime factor is 2. An 18-digit prime can take a few seconds, and every
+        two extra digits make that about ten times longer. The page does not
+        respond while it works. If it takes too long, close the tab and open the
+        calculator again.
+      </p>
+
+      <h2>Your numbers stay on your device</h2>
+      <p>
+        The calculator runs in your browser and never sends the numbers you
+        enter to a server. It remembers your last number and theme in this
+        browser for your next visit.
+      </p>
+
+      <h2>Get help</h2>
+      <p>
+        <a href="https://github.com/DoctorLai/prime-factorization/issues"
+          >Report a problem</a
+        >
+        on GitHub. To run or change the calculator yourself, read the
+        <a href="https://github.com/DoctorLai/prime-factorization#readme"
+          >README</a
+        >.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both
+        use cookies.
+        <a
+          href="https://github.com/DoctorLai/prime-factorization/blob/main/PRIVACY.md"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/"
+          >Opt out of personalized ads</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>

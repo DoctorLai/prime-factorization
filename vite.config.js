@@ -29,6 +29,8 @@ export default defineConfig({
   ],
   build: {
     outDir: "dist",
+    // List new pages in public/sitemap.xml too.
+    rolldownOptions: { input: ["index.html", "docs/index.html"] },
   },
   define: {
     "process.env": {},
