@@ -10,18 +10,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added Google Analytics, through the shared `doctorlai.github.io/ga.js` script, and Google AdSense to production builds. Each can be switched on or off in `site.config.json`, which also sets the AdSense client ID.
 - Added a canonical URL, and included the app's text in the built `index.html` for crawlers that do not run JavaScript.
+- Added a [tutorial](https://doctorlai.github.io/prime-factorization/docs/), published with the app and linked from its footer.
+- Added a privacy policy link to the app, and Google's advertising cookie notice and opt-out links to `PRIVACY.md`.
+- Added `sitemap.xml`.
 
 ### Changed
 
 - Updated `PRIVACY.md` to describe the Google Analytics and AdSense scripts on the deployed site.
 - Rewrote the page description and keywords to describe the calculator instead of its framework.
 - Replaced the broken DeepWiki badge in the README with a text link.
+- Folded the README activity badges.
 - Stopped Dependabot from proposing ESLint 10, which `eslint-plugin-react` does not support yet.
 
 ### Fixed
 
 - Corrected the message for 1, which was described as a composite number.
 - Stopped a number too large to factor from freezing the app again on the next visit.
+- Kept the app working when browser storage is blocked or full, which left a blank page.
+- Removed the white border around the page in dark mode.
 - Corrected the documented Node.js version to 22, matching `.nvmrc`.
 - Removed a stale roadmap item for GitHub Pages deployment automation, which already exists.
 

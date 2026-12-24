@@ -9,6 +9,10 @@ describe("App", () => {
     localStorage.clear();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("renders the Prime Factorization UI", () => {
     render(<App />);
     expect(screen.getByText(/Prime Factorization/i)).to.exist;
@@ -44,6 +48,21 @@ describe("App", () => {
 
     expect(savedWhileFactoring).toBeNull();
     expect(localStorage.getItem("primeFactorizationNumber")).toBe("97");
+  });
+
+  it("works when browser storage is blocked", () => {
+    const blocked = () => {
+      throw new DOMException("Access is denied", "SecurityError");
+    };
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
+
+    render(<App />);
+    fireEvent.change(screen.getByPlaceholderText("Enter a positive integer"), {
+      target: { value: "13" },
+    });
+
+    expect(screen.getByText(/13 is a prime number/i)).to.exist;
   });
 
   it("restores the saved number and result from localStorage", () => {

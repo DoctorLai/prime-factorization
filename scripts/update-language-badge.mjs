@@ -7,6 +7,7 @@ const ignoredDirectories = new Set([
   ".github",
   "coverage",
   "dist",
+  "docs",
   "node_modules",
 ]);
 

@@ -1,4 +1,8 @@
 /* ========== Base App Styles ========== */
+body {
+  margin: 0;
+}
+
 .app {
   background-color: #ffffff;
   color: #000000;
