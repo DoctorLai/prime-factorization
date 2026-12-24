@@ -1,21 +1,27 @@
 # Prime Factorization App
 
 [![CI](https://github.com/doctorlai/prime-factorization/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/doctorlai/prime-factorization/actions/workflows/ci.yaml)
-[![Last Commit](https://img.shields.io/github/last-commit/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization/commits/main)
 [![License](https://img.shields.io/github/license/doctorlai/prime-factorization)](LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/doctorlai/prime-factorization?style=social)](https://github.com/doctorlai/prime-factorization/stargazers)
 [![Code Style](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Node.js Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fprime-factorization%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=node.js&color=339933)](package.json)
+
+<details>
+<summary>Repository activity and languages</summary>
+
+[![Last Commit](https://img.shields.io/github/last-commit/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization/commits/main)
+[![GitHub Stars](https://img.shields.io/github/stars/doctorlai/prime-factorization?style=social)](https://github.com/doctorlai/prime-factorization/stargazers)
 [![Commits Activity](https://img.shields.io/github/commit-activity/m/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization/pulse)
 [![GitHub Commit Activity](https://img.shields.io/github/commit-activity/y/doctorlai/prime-factorization?label=commits%2Fyear)](https://github.com/doctorlai/prime-factorization/graphs/commit-activity)
 [![Watchers](https://img.shields.io/github/watchers/doctorlai/prime-factorization?style=social)](https://github.com/doctorlai/prime-factorization/watchers)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fprime-factorization%2Fbadges%2Flanguages.json)](https://github.com/doctorlai/prime-factorization/blob/badges/languages.json)
 [![Repo Size](https://img.shields.io/github/repo-size/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization)
 [![Top Language](https://img.shields.io/github/languages/top/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization)
 [![GitHub Open PRs](https://img.shields.io/github/issues-pr/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization/pulls)
 [![GitHub Open Issues](https://img.shields.io/github/issues/doctorlai/prime-factorization)](https://github.com/doctorlai/prime-factorization/issues)
 [![GitHub Forks](https://img.shields.io/github/forks/doctorlai/prime-factorization?style=social)](https://github.com/doctorlai/prime-factorization/forks)
-[![Node.js Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fdoctorlai%2Fprime-factorization%2Fmain%2Fpackage.json&query=%24.engines.node&label=Node.js&logo=node.js&color=339933)](package.json)
+
+</details>
 
 A small React web app that computes the prime factorization of a positive integer and displays all primes up to 2000 for quick reference. The app runs entirely in the browser, supports a persisted dark mode preference, and is tested with Vitest.
 
