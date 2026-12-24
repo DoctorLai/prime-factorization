@@ -37,7 +37,7 @@ A small React web app that computes the prime factorization of a positive intege
 
 - Prime factorization in exponent form, such as `24 => 2^3 * 3`.
 - Browser-only computation with no application server request for entered numbers.
-- Prime reference list up to 2000.
+- Prime reference table up to 2000 with the number of primes in each range of 100, and prime totals up to 1,000,000.
 - Light and dark mode toggle persisted in `localStorage`.
 - CI checks for formatting, linting, coverage thresholds, build, and tests.
 - Pull request coverage comments generated from Vitest coverage output.

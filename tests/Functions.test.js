@@ -1,9 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
+  PRIME_TOTALS,
   generatePrimes,
   isPositiveIntegerInput,
   isPrime,
   primeFactorization,
+  primesByRange,
 } from "../src/functions";
 
 describe("primeFactorization", () => {
@@ -107,5 +109,30 @@ describe("generatePrimes", () => {
   it("should handle non-integer limits", () => {
     expect(generatePrimes(10.7)).toEqual([2, 3, 5, 7]);
     expect(generatePrimes(15.2)).toEqual([2, 3, 5, 7, 11, 13]);
+  });
+});
+
+describe("PRIME_TOTALS", () => {
+  it.each(PRIME_TOTALS)("matches the primes from 1 to %i", (limit, count) => {
+    expect(generatePrimes(limit)).toHaveLength(count);
+  });
+});
+
+describe("primesByRange", () => {
+  it("puts every prime in exactly one range", () => {
+    const ranges = primesByRange(2000, 100);
+
+    expect(ranges).toHaveLength(20);
+    expect(ranges.flatMap((range) => range.primes)).toEqual(
+      generatePrimes(2000),
+    );
+  });
+
+  it("includes both ends of a range and shortens the last one", () => {
+    expect(primesByRange(13, 5)).toEqual([
+      { from: 1, to: 5, primes: [2, 3, 5] },
+      { from: 6, to: 10, primes: [7] },
+      { from: 11, to: 13, primes: [11, 13] },
+    ]);
   });
 });

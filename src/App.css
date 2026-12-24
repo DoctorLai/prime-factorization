@@ -84,6 +84,26 @@ p {
   line-height: 1.5;
 }
 
+.primes {
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.primes th,
+.primes td {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #888;
+  text-align: left;
+  vertical-align: top;
+}
+
+.primes tbody th {
+  font-weight: normal;
+  white-space: nowrap;
+}
+
 /* ========== Footer ========== */
 footer {
   text-align: left;
