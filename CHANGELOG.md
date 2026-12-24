@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Corrected the message for 1, which was described as a composite number.
 - Stopped a number too large to factor from freezing the app again on the next visit.
 - Kept the app working when browser storage is blocked or full, which left a blank page.
+- Removed the white border around the page in dark mode.
 - Corrected the documented Node.js version to 22, matching `.nvmrc`.
 - Removed a stale roadmap item for GitHub Pages deployment automation, which already exists.
 
