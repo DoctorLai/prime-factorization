@@ -9,6 +9,24 @@ import {
 const NUMBER_STORAGE_KEY = "primeFactorizationNumber";
 const APP_VERSION = "2026.7.10";
 
+// localStorage does not exist when vite.config.js prerenders the page, and
+// throws when the browser blocks it or it is full. The app works without it.
+function load(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function save(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not remembered for the next visit.
+  }
+}
+
 function getFactorizationResult(value) {
   if (!isPositiveIntegerInput(value)) {
     return "Please enter a positive integer.";
@@ -23,20 +41,19 @@ function getFactorizationResult(value) {
 }
 
 export default function App() {
-  // localStorage does not exist when vite.config.js prerenders the page.
   const [darkMode, setDarkMode] = useState(() => {
-    const saved = globalThis.localStorage?.getItem("darkMode");
+    const saved = load("darkMode");
     return saved === "true";
   });
 
   const [number, setNumber] = useState(() => {
-    return globalThis.localStorage?.getItem(NUMBER_STORAGE_KEY) ?? "24";
+    return load(NUMBER_STORAGE_KEY) ?? "24";
   });
   const [result, setResult] = useState(() => getFactorizationResult(number));
   const primes = generatePrimes(2000);
 
   useEffect(() => {
-    localStorage.setItem("darkMode", darkMode);
+    save("darkMode", darkMode);
   }, [darkMode]);
 
   const handleChange = (e) => {
@@ -44,7 +61,7 @@ export default function App() {
     setNumber(value);
     setResult(getFactorizationResult(value));
     // Save last, so a number too large to factor does not freeze every reload.
-    localStorage.setItem(NUMBER_STORAGE_KEY, value);
+    save(NUMBER_STORAGE_KEY, value);
   };
 
   return (
