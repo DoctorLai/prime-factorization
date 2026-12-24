@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import {
-  generatePrimes,
+  PRIME_TOTALS,
   isPositiveIntegerInput,
   isPrime,
   primeFactorization,
+  primesByRange,
 } from "./functions";
 
 const NUMBER_STORAGE_KEY = "primeFactorizationNumber";
 const APP_VERSION = "2026.7.10";
+const PRIME_RANGES = primesByRange(2000, 100);
 
 // localStorage does not exist when vite.config.js prerenders the page, and
 // throws when the browser blocks it or it is full. The app works without it.
@@ -52,7 +54,6 @@ export default function App() {
     return load(NUMBER_STORAGE_KEY) ?? "24";
   });
   const [result, setResult] = useState(() => getFactorizationResult(number));
-  const primes = generatePrimes(2000);
 
   useEffect(() => {
     save("darkMode", darkMode);
@@ -88,8 +89,47 @@ export default function App() {
       </div>
 
       <div>
+        <h3>How Many Primes Are There?</h3>
+        <table className="primes">
+          <thead>
+            <tr>
+              <th scope="col">Range</th>
+              <th scope="col">Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PRIME_TOTALS.map(([limit, count]) => (
+              <tr key={limit}>
+                <th scope="row">1–{limit.toLocaleString("en")}</th>
+                <td>{count.toLocaleString("en")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div>
         <h3>All Prime Numbers up to 2000:</h3>
-        <p style={{ maxWidth: "800px" }}>{primes.join(", ")}</p>
+        <table className="primes">
+          <thead>
+            <tr>
+              <th scope="col">Range</th>
+              <th scope="col">Count</th>
+              <th scope="col">Primes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PRIME_RANGES.map(({ from, to, primes }) => (
+              <tr key={from}>
+                <th scope="row">
+                  {from}–{to}
+                </th>
+                <td>{primes.length}</td>
+                <td>{primes.join(", ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <button onClick={() => setDarkMode(!darkMode)}>

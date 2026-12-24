@@ -20,7 +20,7 @@ describe("production build", () => {
     const { source } = pages.find((page) => page.fileName === "index.html");
 
     expect(source).toMatch(
-      /<div id="root"><div class="app">.*<h1>.*Prime Factorization App<\/h1>.*1997, 1999<\/p>/,
+      /<div id="root"><div class="app">.*<h1>.*Prime Factorization App<\/h1>.*1997, 1999<\/td>/,
     );
   });
 

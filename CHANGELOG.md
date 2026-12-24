@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added a [tutorial](https://doctorlai.github.io/prime-factorization/docs/), published with the app and linked from its footer.
 - Added a privacy policy link to the app, and Google's advertising cookie notice and opt-out links to `PRIVACY.md`.
 - Added `sitemap.xml`.
+- Added prime counts to the app: totals up to 1,000,000, and the number in each range of 100 up to 2000. The list of primes is now grouped by range.
 
 ### Changed
 

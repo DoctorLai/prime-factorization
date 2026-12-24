@@ -125,3 +125,26 @@ export function generatePrimes(limit) {
   }
   return sieve.map((p, i) => (p ? i : null)).filter(Boolean);
 }
+
+// How many primes there are from 1 to each limit. Counting to a million on
+// every visit would slow the page, so these are fixed. The tests check them.
+export const PRIME_TOTALS = [
+  [100, 25],
+  [1_000, 168],
+  [2_000, 303],
+  [10_000, 1_229],
+  [100_000, 9_592],
+  [1_000_000, 78_498],
+];
+
+// Group the primes up to a limit into ranges of `size`: 1-100, 101-200, ...
+export function primesByRange(limit, size) {
+  const allPrimes = generatePrimes(limit);
+  const ranges = [];
+  for (let from = 1; from <= limit; from += size) {
+    const to = Math.min(from + size - 1, limit);
+    const primes = allPrimes.filter((p) => p >= from && p <= to);
+    ranges.push({ from, to, primes });
+  }
+  return ranges;
+}

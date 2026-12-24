@@ -19,6 +19,17 @@ describe("App", () => {
     expect(screen.getByText("Version 2026.7.10")).to.exist;
   });
 
+  it("shows how many primes are in each range", () => {
+    render(<App />);
+
+    expect(screen.getByRole("row", { name: "1–100 25" })).to.exist;
+    expect(screen.getByRole("row", { name: "1–1,000,000 78,498" })).to.exist;
+    expect(screen.getByRole("row", { name: /^1–100 25 2, 3, 5, .* 97$/ })).to
+      .exist;
+    expect(screen.getByRole("row", { name: /^1901–2000 13 1901, .* 1999$/ })).to
+      .exist;
+  });
+
   it("shows whether entered numbers are prime or composite", () => {
     render(<App />);
     const input = screen.getByPlaceholderText("Enter a positive integer");
