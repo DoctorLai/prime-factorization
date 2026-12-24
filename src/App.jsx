@@ -32,12 +32,14 @@ function getFactorizationResult(value) {
     return "Please enter a positive integer.";
   }
 
-  const factors = primeFactorization(value);
-  let category = isPrime(value) ? "a prime number" : "a composite number";
-  if (BigInt(value) === 1n) {
+  // This string is rendered as HTML, so build it from the parsed number only.
+  const n = BigInt(value);
+  const factors = primeFactorization(n);
+  let category = isPrime(n) ? "a prime number" : "a composite number";
+  if (n === 1n) {
     category = "neither prime nor composite";
   }
-  return `${value} => ${factors}<br/><br/>(${value} is ${category})`;
+  return `${n} => ${factors}<br/><br/>(${n} is ${category})`;
 }
 
 export default function App() {
